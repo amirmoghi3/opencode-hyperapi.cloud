@@ -278,42 +278,56 @@ runners aren't always available to the owning account and a cancelled job would 
 
 ### Releasing
 
-[`.github/workflows/release.yml`](./.github/workflows/release.yml) publishes to npm with provenance when
-a GitHub Release is published.
+[`.github/workflows/release.yml`](./.github/workflows/release.yml) publishes to npm when a GitHub Release
+is published: it checks the tag against `package.json`, runs the tests and verify gate, publishes, then
+confirms the version is visible on the registry.
 
-**The token matters.** npm rejects CI publishes with `403 Two-factor authentication or granular access
-token with bypass 2fa enabled is required` unless the token is allowed to skip the interactive 2FA step.
-Create one at npmjs.com → **Access Tokens → Generate New Token → Granular Access Token**, grant
-*Read and publish* on the package, and enable **Bypass 2FA and automation permissions**. A plain
-"Automation" token works too; an "Publish" access token does not.
+**Auth: npm trusted publishing (OIDC), no token in CI.** npm refuses plain access-token publishes with
+`403 … Two-factor authentication or granular access token with bypass 2fa enabled is required`, and
+bypass-2FA tokens lose direct publishing in January 2027. The workflow therefore publishes with the
+job's OIDC identity and generates provenance automatically. It falls back to an `NPM_TOKEN` secret only
+if one is defined.
+
+**Bootstrap (once, needs a human).** Trusted publishers are configured on an existing package, and
+configuring them requires 2FA, so the first version has to go up interactively:
 
 ```bash
-gh secret set NPM_TOKEN            # the bypass-2FA token above, never committed
+# 1. Turn on 2FA: npmjs.com → Account → Security Settings → Two-Factor Authentication
+#    (or interactively: npm profile enable-2fa auth-and-writes)
+# 2. Publish this version from your machine
+npm login --auth-type=web
+npm publish --access public --otp=123456
+```
+
+**Then wire CI to the package** — npmjs.com → package `opencode-hyperapi` → **Settings → Trusted
+Publisher → GitHub Actions**:
+
+| Field | Value |
+| --- | --- |
+| Organization or user | `amirmoghi3` |
+| Repository | `opencode-hyperapi.cloud` |
+| Workflow filename | `release.yml` |
+| Environment name | *(leave empty)* |
+| Allowed actions | `npm publish` (plus `npm stage publish`, which is always allowed) |
+
+A new trusted publisher must complete its first CI publish **within 2 days** or it expires. Field values
+are case-sensitive and npm does not validate them until you publish. `package.json` already carries the
+matching `repository.url`, which npm also checks.
+
+**Every release after that:**
+
+```bash
 npm version patch                  # or minor / major
 npm run build:preset && npm run docs
 git add -A && git commit --amend --no-edit
 git push --follow-tags
-gh release create v0.1.1 --target main --generate-notes
+gh release create v0.1.1 --target main --generate-notes   # → publishes to npm
 ```
 
-If the token needs replacing after a failed run, reset the secret and re-run the same job:
+To re-run a failed publish after fixing auth: `gh run rerun <run-id> --failed`.
 
-```bash
-gh secret set NPM_TOKEN
-gh run rerun <run-id> --failed
-```
-
-One-off publish from your own machine instead (no secret, but no provenance either):
-
-```bash
-npm login
-npm publish --access public --otp 123456
-```
-
-The workflow refuses to publish if the tag and `package.json` version disagree, runs the test suite and
-verify gate first, and confirms the release is visible on the registry afterwards. After the first
-publish you can swap `NPM_TOKEN` for npm **Trusted Publishing** pointed at
-`amirmoghi3/opencode-hyperapi.cloud` / `.github/workflows/release.yml`.
+**Hardening (optional):** once CI publishes, set the package's **Settings → Publishing access** to
+*Require two-factor authentication and disallow tokens*, then revoke any npm tokens you created.
 
 ## License
 

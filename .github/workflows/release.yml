@@ -1,8 +1,10 @@
 name: Release
 
 # Publishes to npm when a GitHub Release is published.
-# Needs an NPM_TOKEN repository secret (gh secret set NPM_TOKEN), or an npm
-# trusted publisher for this repository once the package exists.
+#
+# Auth is npm trusted publishing (OIDC) by default — no long-lived token in CI.
+# If an NPM_TOKEN repository secret exists it is used instead, but npm removes
+# token-based direct publishing in January 2027, so prefer OIDC.
 
 on:
   release:
@@ -15,7 +17,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm provenance attestation
+  id-token: write # npm trusted publishing + provenance
 
 concurrency:
   group: release-${{ github.ref }}
@@ -44,10 +46,11 @@ jobs:
           ref: ${{ steps.tag.outputs.tag }}
           fetch-depth: 1
 
+      # No registry-url: an empty _authToken in .npmrc would block the OIDC flow.
       - uses: actions/setup-node@v5
         with:
-          node-version: "22"
-          registry-url: "https://registry.npmjs.org"
+          node-version: "22" # trusted publishing needs node >= 22.14 and npm >= 11.5.1
+          package-manager-cache: false
 
       - name: Check the release tag matches package.json
         run: |
@@ -65,18 +68,27 @@ jobs:
           npm test
           node scripts/verify-package.mjs
 
-      - name: Guard on npm credentials
+      - name: Choose publish auth mode
+        id: auth
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ -n "$NPM_TOKEN" ]; then exit 0; fi
-          echo "::error::NPM_TOKEN is not set. Publish it with: gh secret set NPM_TOKEN --repo $GITHUB_REPOSITORY — or configure npm trusted publishing for amirmoghi3/opencode-hyperapi.cloud and .github/workflows/release.yml."
-          exit 1
+          if [ -n "$NPM_TOKEN" ]; then
+            echo "mode=token" >> "$GITHUB_OUTPUT"
+            echo "Using NPM_TOKEN. npm drops token-based direct publishing in January 2027 — configure trusted publishing instead." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "mode=oidc" >> "$GITHUB_OUTPUT"
+            echo "Using npm trusted publishing (OIDC). Requires a trusted publisher for this repo and workflow." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Write npmrc (token mode only)
+        if: steps.auth.outputs.mode == 'token'
+        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish
-        run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
 
       - name: Verify it is live
         run: |
