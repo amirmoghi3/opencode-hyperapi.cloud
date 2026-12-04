@@ -279,18 +279,41 @@ runners aren't always available to the owning account and a cancelled job would 
 ### Releasing
 
 [`.github/workflows/release.yml`](./.github/workflows/release.yml) publishes to npm with provenance when
-a GitHub Release is published. One-time setup, then:
+a GitHub Release is published.
+
+**The token matters.** npm rejects CI publishes with `403 Two-factor authentication or granular access
+token with bypass 2fa enabled is required` unless the token is allowed to skip the interactive 2FA step.
+Create one at npmjs.com → **Access Tokens → Generate New Token → Granular Access Token**, grant
+*Read and publish* on the package, and enable **Bypass 2FA and automation permissions**. A plain
+"Automation" token works too; an "Publish" access token does not.
 
 ```bash
-gh secret set NPM_TOKEN            # npm automation token, never committed
+gh secret set NPM_TOKEN            # the bypass-2FA token above, never committed
 npm version patch                  # or minor / major
-npm run build:preset && npm run docs && git add -A && git commit --amend --no-edit
+npm run build:preset && npm run docs
+git add -A && git commit --amend --no-edit
 git push --follow-tags
 gh release create v0.1.1 --target main --generate-notes
 ```
 
-The workflow refuses to publish if the tag and `package.json` version disagree, and confirms the release
-is visible on the registry afterwards.
+If the token needs replacing after a failed run, reset the secret and re-run the same job:
+
+```bash
+gh secret set NPM_TOKEN
+gh run rerun <run-id> --failed
+```
+
+One-off publish from your own machine instead (no secret, but no provenance either):
+
+```bash
+npm login
+npm publish --access public --otp 123456
+```
+
+The workflow refuses to publish if the tag and `package.json` version disagree, runs the test suite and
+verify gate first, and confirms the release is visible on the registry afterwards. After the first
+publish you can swap `NPM_TOKEN` for npm **Trusted Publishing** pointed at
+`amirmoghi3/opencode-hyperapi.cloud` / `.github/workflows/release.yml`.
 
 ## License
 
