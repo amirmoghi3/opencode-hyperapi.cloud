@@ -1,10 +1,10 @@
 name: Release
 
-# Publishes to npm when a GitHub Release is published.
+# Optional: publishes to npm when a GitHub Release is published.
 #
-# Auth is npm trusted publishing (OIDC) by default — no long-lived token in CI.
-# If an NPM_TOKEN repository secret exists it is used instead, but npm removes
-# token-based direct publishing in January 2027, so prefer OIDC.
+# Auth is npm trusted publishing (OIDC) — no token stored anywhere. Publishing from
+# your own machine (`npm run release:local`) is fully supported and needs no setup;
+# see the Releasing section of README.md.
 
 on:
   release:
@@ -14,6 +14,11 @@ on:
       tag:
         description: Release tag to publish (e.g. v0.1.0)
         required: true
+      use_token:
+        description: Publish with the NPM_TOKEN secret instead of trusted publishing
+          (npm will STAGE it; a maintainer must approve in the browser)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -46,7 +51,7 @@ jobs:
           ref: ${{ steps.tag.outputs.tag }}
           fetch-depth: 1
 
-      # No registry-url: an empty _authToken in .npmrc would block the OIDC flow.
+      # No registry-url: an empty _authToken in .npmrc would shadow the OIDC flow.
       - uses: actions/setup-node@v5
         with:
           node-version: "22" # trusted publishing needs node >= 22.14 and npm >= 11.5.1
@@ -68,21 +73,8 @@ jobs:
           npm test
           node scripts/verify-package.mjs
 
-      - name: Choose publish auth mode
-        id: auth
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [ -n "$NPM_TOKEN" ]; then
-            echo "mode=token" >> "$GITHUB_OUTPUT"
-            echo "Using NPM_TOKEN. npm drops token-based direct publishing in January 2027 — configure trusted publishing instead." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "mode=oidc" >> "$GITHUB_OUTPUT"
-            echo "Using npm trusted publishing (OIDC). Requires a trusted publisher for this repo and workflow." >> "$GITHUB_STEP_SUMMARY"
-          fi
-
       - name: Write npmrc (token mode only)
-        if: steps.auth.outputs.mode == 'token'
+        if: ${{ inputs.use_token }}
         run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -103,3 +95,31 @@ jobs:
             sleep 10
           done
           echo "::warning::Published, but the registry has not indexed it yet."
+
+      - name: Help if publishing failed
+        if: failure()
+        run: |
+          cat <<'MD' >> "$GITHUB_STEP_SUMMARY"
+          ## npm publish failed
+
+          Check in this order:
+
+          1. **Trusted publisher missing.** npmjs.com → package `opencode-hyperapi` →
+             Settings → Trusted Publisher → GitHub Actions, with exactly:
+             - Organization or user: `amirmoghi3`
+             - Repository: `opencode-hyperapi.cloud`
+             - Workflow filename: `release.yml`
+             - Allowed actions: include `npm publish`
+             A new configuration must complete its first publish within 2 days.
+          2. **ENEEDAUTH / 401** — a token mode run with an expired or read-only token.
+          3. **409 Conflict** — that version already exists or is staged; approve or
+             reject the staged version on npmjs.com first.
+          4. **Staged, not published** — publishes made with a bypass-2FA token are
+             staged. Approve them on the package page (needs interactive 2FA).
+
+          Publishing from your own machine always works and needs none of this:
+
+          ```bash
+          npm run release:local
+          ```
+          MD

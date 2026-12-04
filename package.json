@@ -25,7 +25,8 @@
     "verify": "node scripts/verify-package.mjs",
     "docs": "node scripts/build-api-table.mjs",
     "build:preset": "node scripts/build-preset.mjs",
-    "check": "npm test && npm run verify"
+    "check": "npm test && npm run verify",
+    "release:local": "npm run check && npm publish --access public"
   },
   "keywords": [
     "opencode",
