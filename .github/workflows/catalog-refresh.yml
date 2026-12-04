@@ -1,0 +1,60 @@
+name: Refresh model snapshot
+
+# HyperAPI adds models over time. Weekly, regenerate presets/provider.json from
+# the live catalog and open a pull request so CI reviews the change.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: catalog-refresh
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  refresh:
+    name: regenerate preset and open PR
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Regenerate presets/provider.json from the live catalog
+        run: npm run build:preset
+
+      - name: Verify the regenerated snapshot
+        run: node scripts/verify-package.mjs
+
+      - name: Open a pull request when it changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- presets/provider.json; then
+            echo "Snapshot already matches the live catalog."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B catalog-refresh
+          git commit -am "chore: refresh HyperAPI model snapshot"
+          git push --force-with-lease origin catalog-refresh
+
+          added="$(git diff --numstat main...catalog-refresh -- presets/provider.json | head -1)"
+          gh pr create --base main --head catalog-refresh \
+            --title "chore: refresh HyperAPI model snapshot" \
+            --body "Regenerated \`presets/provider.json\` from \`GET /v1/models\`. Diff stat: ${added}" \
+            || echo "A catalog-refresh PR already exists; the branch was updated."

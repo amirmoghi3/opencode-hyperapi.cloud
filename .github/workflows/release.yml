@@ -1,0 +1,93 @@
+name: Release
+
+# Publishes to npm when a GitHub Release is published.
+# Needs an NPM_TOKEN repository secret (gh secret set NPM_TOKEN), or an npm
+# trusted publisher for this repository once the package exists.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (e.g. v0.1.0)
+        required: true
+
+permissions:
+  contents: read
+  id-token: write # npm provenance attestation
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publish:
+    name: publish to npm
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve tag
+        id: tag
+        run: |
+          if [ -n "${{ inputs.tag }}" ]; then
+            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.tag.outputs.tag }}
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Check the release tag matches package.json
+        run: |
+          set -euo pipefail
+          tag="${{ steps.tag.outputs.tag }}"
+          version="$(node -p "require('./package.json').version")"
+          if [ "v${version}" != "${tag}" ]; then
+            echo "::error::Release tag ${tag} does not match package.json version v${version}."
+            exit 1
+          fi
+          echo "Publishing ${version}"
+
+      - name: Test before publishing
+        run: |
+          npm test
+          node scripts/verify-package.mjs
+
+      - name: Guard on npm credentials
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then exit 0; fi
+          echo "::error::NPM_TOKEN is not set. Publish it with: gh secret set NPM_TOKEN --repo $GITHUB_REPOSITORY — or configure npm trusted publishing for amirmoghi3/opencode-hyperapi.cloud and .github/workflows/release.yml."
+          exit 1
+
+      - name: Publish
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Verify it is live
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          for attempt in 1 2 3 4 5; do
+            if npm view "opencode-hyperapi@${version}" version >/dev/null 2>&1; then
+              echo "npm has opencode-hyperapi@${version}"
+              exit 0
+            fi
+            echo "not visible yet (attempt ${attempt}); waiting"
+            sleep 10
+          done
+          echo "::warning::Published, but the registry has not indexed it yet."
