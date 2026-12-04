@@ -147,9 +147,11 @@ npm run check         # both of the above
 
 ### CI
 
-[`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs the test suite on Linux, macOS and
-Windows against Node 20 and 22, then the verify gate, a CLI smoke test (offline install into a
-throwaway config), and an `npm publish --dry-run`.
+[`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs the test suite on Linux and Windows
+against Node 20 and 22, then the verify gate, a CLI smoke test (offline install into a throwaway
+config), and an `npm publish --dry-run`. A macOS job exists but only runs when you trigger the
+workflow manually with the `macos` input, because macOS runners are not always available to the
+owning account and a cancelled job would fail an otherwise green run.
 
 ### Model freshness
 
