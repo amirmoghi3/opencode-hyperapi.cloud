@@ -34,6 +34,9 @@ jobs:
       - name: Regenerate presets/provider.json from the live catalog
         run: npm run build:preset
 
+      - name: Regenerate the README model table
+        run: npm run docs
+
       - name: Verify the regenerated snapshot
         run: node scripts/verify-package.mjs
 
@@ -42,7 +45,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if git diff --quiet -- presets/provider.json; then
+          if git diff --quiet -- presets/provider.json README.md; then
             echo "Snapshot already matches the live catalog."
             exit 0
           fi
@@ -53,8 +56,8 @@ jobs:
           git commit -am "chore: refresh HyperAPI model snapshot"
           git push --force-with-lease origin catalog-refresh
 
-          added="$(git diff --numstat main...catalog-refresh -- presets/provider.json | head -1)"
+          added="$(git diff --numstat main...catalog-refresh -- presets/provider.json README.md | tr '\n' ' ')"
           gh pr create --base main --head catalog-refresh \
             --title "chore: refresh HyperAPI model snapshot" \
-            --body "Regenerated \`presets/provider.json\` from \`GET /v1/models\`. Diff stat: ${added}" \
+            --body "Regenerated \`presets/provider.json\` and the README model table from \`GET /v1/models\`. Diff stat: ${added}" \
             || echo "A catalog-refresh PR already exists; the branch was updated."

@@ -44,6 +44,14 @@ jobs:
       - name: Verify package contents and shipped catalog
         run: node scripts/verify-package.mjs
 
+      - name: README model table is in sync
+        run: |
+          npm run docs
+          git diff --exit-code README.md || {
+            echo "::error::README model table is stale. Run: npm run docs"
+            exit 1
+          }
+
       - name: CLI smoke test
         run: |
           node bin/opencode-hyperapi.mjs --version

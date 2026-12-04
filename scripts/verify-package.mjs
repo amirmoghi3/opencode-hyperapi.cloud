@@ -89,6 +89,14 @@ const chatModels = modelIds.filter((id) => provider.models[id].type !== "image")
 check("chat models advertise tool support", chatModels.every((id) => provider.models[id].capabilities.tools === true))
 check("image models are excluded from chat", chatModels.length < modelIds.length)
 
+console.log("\n[readme]")
+const readme = readFileSync(path.join(ROOT, "README.md"), "utf8")
+check("model markers present", readme.includes("<!-- BEGIN MODELS -->") && readme.includes("<!-- END MODELS -->"))
+const section = readme.split("<!-- BEGIN MODELS -->")[1]?.split("<!-- END MODELS -->")[0] ?? ""
+const rowCount = section.split("\n").filter((line) => line.startsWith("| `")).length
+check("model table matches the snapshot", rowCount === modelIds.length, `${rowCount} rows vs ${modelIds.length} models`)
+check("install command documented", readme.includes("npx opencode-hyperapi --key"))
+
 console.log("\n[secret hygiene]")
 const KEY_LIKE = /sk-hyper-[A-Za-z0-9_-]{8,}/g
 const PLACEHOLDER = /^sk-hyper-[xX.*-]+$/
