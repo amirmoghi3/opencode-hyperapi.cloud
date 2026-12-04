@@ -1,0 +1,1525 @@
+{
+  "name": "HyperAPI",
+  "env": [
+    "HYPERAPI_API_KEY",
+    "HYPER_API_KEY"
+  ],
+  "package": "@opencode/ai/providers/openai-compatible",
+  "settings": {
+    "baseURL": "https://api.hyperapi.cloud/v1"
+  },
+  "models": {
+    "qwen-4-max": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.04,
+        "output": 0.12,
+        "cache": {
+          "read": 0.04
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "ergo-1.0": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048568,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.1,
+        "output": 0.15,
+        "cache": {
+          "read": 0.03
+        }
+      }
+    },
+    "claude-fable-5.2": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 1.588236,
+        "output": 1.588236,
+        "cache": {
+          "read": 1.191177
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "claude-haiku-5.5": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.091177,
+        "output": 0.117655,
+        "cache": {
+          "read": 0.06838275
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "claude-opus-5.5": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.329412,
+        "output": 0.411765,
+        "cache": {
+          "read": 0.329412
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "claude-sonnet-5": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.317648,
+        "output": 0.411766,
+        "cache": {
+          "read": 0.238236
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "claude-sonnet-5.5": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.317648,
+        "output": 0.411766,
+        "cache": {
+          "read": 0.238236
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "swe-2.1": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "cost": {
+        "input": 0.09,
+        "output": 0.09,
+        "cache": {
+          "read": 0.0675
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "deepseek-v4.1-flash": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 384000
+      },
+      "cost": {
+        "input": 0.076471,
+        "output": 0.229412,
+        "cache": {
+          "read": 0.05735325
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "deepseek-v4.1-flash-1017": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 16384
+      },
+      "cost": {
+        "input": 0.067,
+        "output": 0.067,
+        "cache": {
+          "read": 0.05025
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "deepseek-v4.1-flash-1017-abliterated": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.276471,
+        "output": 0.941189,
+        "cache": {
+          "read": 0.20735325
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "deepseek-v4-flash": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 393216
+      },
+      "cost": {
+        "input": 0.064706,
+        "output": 0.194118,
+        "cache": {
+          "read": 0.0485295
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "deepseek-v4-pro": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 393216
+      },
+      "cost": {
+        "input": 0.082353,
+        "output": 0.247059,
+        "cache": {
+          "read": 0.06176475
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "gemini-4-carbon": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "cost": {
+        "input": 0.033,
+        "output": 0.033,
+        "cache": {
+          "read": 0.02475
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "gemini-4-neon": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 65536
+      },
+      "cost": {
+        "input": 0.0469,
+        "output": 0.0469,
+        "cache": {
+          "read": 0.035175
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "minimax-m2.7": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 204800,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.05,
+        "output": 0.15,
+        "cache": {
+          "read": 0.0375
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "minimax-m3": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 524288
+      },
+      "cost": {
+        "input": 0.058824,
+        "output": 0.176471,
+        "cache": {
+          "read": 0.044118
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "minimax-m3.1-flash": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 524288
+      },
+      "cost": {
+        "input": 0.047,
+        "output": 0.17,
+        "cache": {
+          "read": 0.03525
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "kimi-k2.6": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "cost": {
+        "input": 0.064706,
+        "output": 0.194118,
+        "cache": {
+          "read": 0.0485295
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "kimi-k2.7-code": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "cost": {
+        "input": 0.076471,
+        "output": 0.229412,
+        "cache": {
+          "read": 0.05735325
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "kimi-k3": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      },
+      "cost": {
+        "input": 0.111765,
+        "output": 0.335295,
+        "cache": {
+          "read": 0.08382375
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "kimi-k3.1-pro": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      },
+      "cost": {
+        "input": 0.094118,
+        "output": 0.282353,
+        "cache": {
+          "read": 0.0705885
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "gpt-5.6-luna": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.088236,
+        "output": 0.264706,
+        "cache": {
+          "read": 0.066177
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "gpt-5.6-sol": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.2,
+        "output": 0.6,
+        "cache": {
+          "read": 0.15
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "gpt-5.6-terra": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.147059,
+        "output": 0.441177,
+        "cache": {
+          "read": 0.11029425
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "gpt-6.1-sol": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.164706,
+        "output": 0.494118,
+        "cache": {
+          "read": 0.1235295
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "gpt-6.1-terra": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.135295,
+        "output": 0.405883,
+        "cache": {
+          "read": 0.10147125
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "gpt-6.2-astra": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.305883,
+        "output": 0.917648,
+        "cache": {
+          "read": 0.22941225
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "gpt-6.2-sol": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.164706,
+        "output": 0.494118,
+        "cache": {
+          "read": 0.1235295
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "gpt-6-astra": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.382353,
+        "output": 1.147059,
+        "cache": {
+          "read": 0.28676475
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "gpt-6-luna": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.0778,
+        "output": 0.233,
+        "cache": {
+          "read": 0.05835
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "gpt-6-sol": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.158824,
+        "output": 0.476471,
+        "cache": {
+          "read": 0.119118
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "gpt-image-2.5": {
+      "type": "image",
+      "capabilities": {
+        "tools": false,
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      }
+    },
+    "gpt-image-2.6": {
+      "type": "image",
+      "capabilities": {
+        "tools": false,
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      }
+    },
+    "hy3-preview": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 256000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.044118,
+        "output": 0.132353,
+        "cache": {
+          "read": 0.0330885
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "hy4-flash": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 960000,
+        "output": 64000
+      },
+      "cost": {
+        "input": 0.04,
+        "output": 0.12,
+        "cache": {
+          "read": 0.03
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "hy4-preview": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 65536
+      },
+      "cost": {
+        "input": 0.044118,
+        "output": 0.132353,
+        "cache": {
+          "read": 0.0330885
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "deepseek-v4.1-flash-uncensored": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "cost": {
+        "input": 0.08,
+        "output": 0.16,
+        "cache": {
+          "read": 0.06
+        }
+      }
+    },
+    "mimo-v2.6-flash": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.047059,
+        "output": 0.141177,
+        "cache": {
+          "read": 0.03529425
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "mimo-v2.6-pro": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.058824,
+        "output": 0.176471,
+        "cache": {
+          "read": 0.044118
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "glm-5.2": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.088236,
+        "output": 0.264706,
+        "cache": {
+          "read": 0.066177
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "glm-5.3": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.105883,
+        "output": 0.317648,
+        "cache": {
+          "read": 0.07941225
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "glm-5.3-flash": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.064706,
+        "output": 0.194118,
+        "cache": {
+          "read": 0.0485295
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "glm-5.3-flash-abliterated": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.264706,
+        "output": 0.794118,
+        "cache": {
+          "read": 0.1985295
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "glm-5.3-flashx": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.088236,
+        "output": 0.264706,
+        "cache": {
+          "read": 0.066177
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    },
+    "glm-5.4": {
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ],
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.04,
+        "output": 0.04,
+        "cache": {
+          "read": 0.04
+        }
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      }
+    }
+  }
+}

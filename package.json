@@ -1,0 +1,49 @@
+{
+  "name": "opencode-hyperapi",
+  "version": "0.1.0",
+  "description": "One-command HyperAPI provider for OpenCode v2 — 45+ OpenAI-compatible models with accurate limits, pricing and reasoning variants.",
+  "type": "module",
+  "bin": {
+    "opencode-hyperapi": "bin/opencode-hyperapi.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./provider.json": "./presets/provider.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "presets",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "verify": "node scripts/verify-package.mjs",
+    "build:preset": "node scripts/build-preset.mjs",
+    "check": "npm test && npm run verify"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-provider",
+    "hyperapi",
+    "openai-compatible",
+    "llm",
+    "coding-agent"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amirmoghi3/opencode-hyperapi.cloud.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amirmoghi3/opencode-hyperapi.cloud/issues"
+  },
+  "homepage": "https://github.com/amirmoghi3/opencode-hyperapi.cloud#readme",
+  "publishConfig": {
+    "access": "public"
+  }
+}
